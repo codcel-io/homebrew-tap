@@ -17,7 +17,18 @@ After the GitHub release `v<version>` exists on codcel-io/codcel-cli:
 
 ```bash
 ./scripts/update-formula.sh <version>
-brew install --build-from-source ./Formula/codcel.rb && brew test codcel
+git diff
+```
+
+Homebrew doesn't install a formula from a file path, so test the change in a temporary local tap
+before pushing it:
+
+```bash
+brew tap-new --no-git codcel-test/local
+cp Formula/codcel.rb "$(brew --repository codcel-test/local)/Formula/"
+brew install codcel-test/local/codcel
+brew test codcel-test/local/codcel
+brew uninstall codcel && brew untap codcel-test/local
 git add Formula/codcel.rb && git commit -m "codcel <version>" && git push
 ```
 
